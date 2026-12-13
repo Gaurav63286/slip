@@ -28,15 +28,14 @@ const nav = document.getElementById('nav'), main = document.getElementById('main
 function show(n){
   [...nav.children].forEach(b => b.classList.toggle('on', b.dataset.n == n));
   main.innerHTML = '';
-  [['Q.1 B) Database (SQL)', SLIPS[n].q1], ['Q.2 Operating System (C)', SLIPS[n].q2]].forEach(([title, code]) => {
-    const card = document.createElement('div'); card.className = 'card';
-    const h = document.createElement('h2'); h.textContent = 'Slip ' + n + ' \u2013 ' + title;
-    const btn = document.createElement('button'); btn.textContent = 'Copy';
-    btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1200); }).catch(() => {});
-    h.appendChild(btn);
-    const pre = document.createElement('pre'); pre.textContent = code;
-    card.append(h, pre); main.appendChild(card);
-  });
+  const code = '-- Q.1 B)\n' + SLIPS[n].q1 + '\n\n\n// Q.2\n' + SLIPS[n].q2;
+  const card = document.createElement('div'); card.className = 'card';
+  const h = document.createElement('h2'); h.textContent = 'Slip ' + n + ' \u2013 Q.1 B) and Q.2';
+  const btn = document.createElement('button'); btn.textContent = 'Copy all';
+  btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy all', 1200); }).catch(() => {});
+  h.appendChild(btn);
+  const pre = document.createElement('pre'); pre.textContent = code;
+  card.append(h, pre); main.appendChild(card);
   location.hash = 'slip-' + n;
 }
 for (let n = 1; n <= 25; n++){
